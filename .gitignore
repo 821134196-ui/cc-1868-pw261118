@@ -32,3 +32,13 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# HDL build outputs
+*.vvp
+*.vcd
+*.fst
+*.out
+synth/*.json
+synth/*.il
+synth/*.log
+build/

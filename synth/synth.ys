@@ -1,0 +1,25 @@
+# synth/synth.ys -- Yosys synthesis flow for spi_master_top
+#
+# Generic (technology-independent) synthesis.  No latches are permitted:
+# the flow fails if any $_DLATCH* cell survives.  Run from the project root:
+#
+#   yosys -q -s synth/synth.ys
+#
+# Writes synth/spi_master_top.json (netlist) and prints the area report.
+
+read_verilog rtl/fifo_sync.v
+read_verilog rtl/spi_engine.v
+read_verilog rtl/spi_master_top.v
+
+hierarchy -check -top spi_master_top
+synth -top spi_master_top
+
+check -assert
+
+# Latch check: the design must contain no level-sensitive storage.
+select -assert-none t:$_DLATCH*
+select -assert-none t:$_DLATCHSR*
+
+stat
+
+write_json synth/spi_master_top.json
